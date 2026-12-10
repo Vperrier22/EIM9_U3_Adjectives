@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Describing people – Words! (version B)</title>
+<meta name="claude:search" content="Interactive English vocabulary practice for A1 learners on adjectives for describing people and clothes, with French translations. Students translate words, solve a clickable word search, write opposites, choose words in sentences and build a character from a description. Green and yellow rounded cards, teacher answer key behind a password.">
+<link href="https://fonts.googleapis.com/css2?family=Chewy&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--green:#2f8f5b;--green-d:#1f6b42;--green-l:#e3f4e8;--yellow:#ffd23f;--yellow-l:#fff6cf;--bg:#f5faee;--ink:#23312a;--red:#d9534f;--red-l:#fde4e3}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Nunito',sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+header{background:linear-gradient(135deg,var(--green),var(--green-d));color:#fff;padding:28px 20px 34px;text-align:center;border-bottom:6px solid var(--yellow)}
+header .tag{display:inline-block;background:var(--yellow);color:var(--ink);font-weight:800;border-radius:999px;padding:3px 14px;font-size:.85rem}
+h1{font-family:'Chewy',cursive;font-size:2.6rem;margin:10px 0 4px;letter-spacing:1px}
+header p{margin:0;opacity:.95}
+main{max-width:920px;margin:0 auto;padding:20px 14px 40px}
+.card{background:#fff;border-radius:22px;padding:22px;margin:22px 0;box-shadow:0 4px 14px rgba(47,143,91,.12);border:2px solid var(--green-l)}
+.card h2{font-family:'Chewy',cursive;color:var(--green-d);font-size:1.8rem;margin:0 0 6px;display:flex;align-items:center;gap:10px}
+.num{background:var(--yellow);color:var(--ink);border-radius:50%;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;font-size:1.3rem;flex:none}
+.consigne{background:var(--yellow-l);border-left:5px solid var(--yellow);border-radius:10px;padding:8px 12px;margin:8px 0 16px;font-weight:600}
+.btn{font-family:'Nunito';font-weight:800;border:none;border-radius:999px;padding:10px 20px;cursor:pointer;font-size:1rem;background:var(--green);color:#fff;transition:transform .1s}
+.btn:hover{transform:translateY(-2px)}
+.btn.y{background:var(--yellow);color:var(--ink)}
+.btn.ghost{background:#fff;color:var(--green-d);border:2px solid var(--green)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
+.score{font-weight:800;color:var(--green-d)}
+/* Ex1 */
+.match{display:grid;grid-template-columns:1fr 1fr;gap:12px 40px;max-width:560px;margin:auto}
+.match .col{display:flex;flex-direction:column;gap:10px}
+.word{font-family:'Nunito';font-weight:800;font-size:1.1rem;padding:10px;border-radius:14px;border:3px solid var(--green-l);background:#fff;cursor:pointer;position:relative}
+.word.sel{border-color:var(--green);box-shadow:0 0 0 3px var(--yellow)}
+.word .badge{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:22px;height:22px;border-radius:50%;color:#fff;font-size:.8rem;display:flex;align-items:center;justify-content:center}
+.ok{background:var(--green-l)!important;border-color:var(--green)!important}
+.bad{background:var(--red-l)!important;border-color:var(--red)!important}
+.colhead{text-align:center;font-weight:800;color:var(--green-d)}
+/* Ex2 */
+.pics{display:flex;justify-content:center;gap:24px;flex-wrap:wrap}
+.pic{width:190px;height:210px;border:3px solid var(--green-l);border-radius:20px;background:#fbfdf8;cursor:pointer;padding:8px;display:flex;align-items:center;justify-content:center}
+.pic:hover{border-color:var(--yellow)}
+.pic svg{width:100%;height:100%}
+.prompt{text-align:center;font-size:1.4rem;font-weight:700;margin:6px 0 16px}
+.prompt b{background:var(--yellow);padding:0 8px;border-radius:8px}
+.progress{text-align:center;color:#6a7c71;font-weight:700}
+.feedback{text-align:center;font-weight:800;min-height:1.6em;margin-top:10px}
+/* Ex3 / 4 */
+.sent{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px 0;border-bottom:1px dashed #dfeadf;font-size:1.1rem}
+.sent .n{font-weight:800;color:var(--green);width:24px}
+input.gap,select.gap{font-family:'Nunito';font-size:1.05rem;font-weight:700;border:none;border-bottom:3px solid var(--green);background:var(--yellow-l);padding:3px 8px;border-radius:6px 6px 0 0;width:130px;color:var(--ink)}
+select.gap{width:auto;cursor:pointer}
+.blogbox{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:start}
+.blogbox .leo{background:#fbfdf8;border-radius:18px;border:3px solid var(--green-l);padding:6px}
+.blogtext{font-size:1.12rem;line-height:2.3}
+@media(max-width:620px){.blogbox{grid-template-columns:1fr}.blogbox .leo{max-width:220px;margin:auto}}
+/* Ex5 */
+.board{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:620px){.board{grid-template-columns:repeat(2,1fr)}}
+.char{background:#fbfdf8;border:3px solid var(--green-l);border-radius:16px;cursor:pointer;text-align:center;padding:4px 4px 6px;font-weight:800;transition:opacity .2s}
+.char svg{width:100%;height:150px}
+.char:hover{border-color:var(--yellow)}
+.char.out{opacity:.3;filter:grayscale(1)}
+.char.win{border-color:var(--green);background:var(--green-l)}
+.clues{background:var(--green-l);border-radius:14px;padding:12px 16px;margin:12px 0;min-height:60px}
+.clues div{font-size:1.15rem;font-weight:700}
+.clues div::before{content:"🔎 "}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;z-index:9}
+.modal.show{display:flex}
+.modal .box{background:#fff;border-radius:22px;padding:22px;text-align:center;max-width:340px;border:4px solid var(--yellow)}
+.modal svg{width:150px;height:180px}
+.tip{font-size:.95rem;background:#fff;border:2px dashed var(--yellow);border-radius:12px;padding:8px 12px;margin-top:10px}
+footer{text-align:center;color:#6a7c71;font-size:.9rem;padding:10px 0 30px}
+.teacher{text-align:center}
+
+.voc{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px 18px}
+.voc .it{display:flex;align-items:center;gap:6px;font-size:1.05rem;font-weight:700}
+.voc input.gap{width:140px}
+.ws{display:flex;gap:22px;flex-wrap:wrap;align-items:flex-start;justify-content:center}
+.grid{display:grid;grid-template-columns:repeat(12,34px);gap:2px;user-select:none}
+.cell{width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.1rem;border-radius:8px;background:#fbfdf8;border:1.5px solid var(--green-l);cursor:pointer}
+.cell.start{background:var(--yellow)}
+.cell.found{background:var(--green);color:#fff;border-color:var(--green)}
+.cell.shake{animation:sh .3s}
+@keyframes sh{0%,100%{transform:none}33%{transform:translateX(-3px)}66%{transform:translateX(3px)}}
+@media(max-width:520px){.grid{grid-template-columns:repeat(12,25px)}.cell{width:25px;height:25px;font-size:.85rem}}
+.wl{min-width:220px;font-weight:700;line-height:2}
+.wl .done{color:var(--green-d);text-decoration:line-through}
+.wl .done b{text-decoration:none;display:inline-block;margin-left:6px;background:var(--green-l);border-radius:6px;padding:0 6px}
+.wbox{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.chip{background:var(--yellow-l);border:2px solid var(--yellow);border-radius:999px;padding:2px 12px;font-weight:800}
+.build{display:grid;grid-template-columns:230px 1fr;gap:20px;align-items:start}
+@media(max-width:620px){.build{grid-template-columns:1fr}}
+.stage{background:#fbfdf8;border:3px solid var(--green-l);border-radius:20px;height:290px;display:flex;align-items:flex-end;justify-content:center;padding:8px}
+.stage svg{height:270px}
+.desc{background:var(--green-l);border-radius:14px;padding:12px 16px;font-size:1.15rem;font-weight:700;margin-bottom:12px}
+.opt{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0;align-items:center}
+.opt .lab{width:92px;font-weight:800;color:#6a7c71;font-size:.9rem}
+.tg{font-family:'Nunito';font-weight:800;font-size:1rem;border:2px solid var(--green);background:#fff;color:var(--green-d);border-radius:999px;padding:5px 14px;cursor:pointer}
+.tg.on{background:var(--green);color:#fff}
+</style></head>
+<body>
+<header>
+  <span class="tag">English in Mind 9 · Unit 3 · Fashion · Version B</span>
+  <h1>Describing people: Words!</h1>
+  <p>bright · cheap · curly · dark · expensive · fair · long · loose · pretty · short · smart · straight · tall · tight · ugly</p>
+</header>
+<main>
+
+<section class="card">
+  <h2><span class="num">1</span> English ⇄ français</h2>
+  <div class="consigne">Écris le mot en français ou en anglais. Les accents ne sont pas obligatoires.</div>
+  <div class="voc" id="voc"></div>
+  <div class="row"><button class="btn" onclick="check1()">Vérifier</button><span class="score" id="s1"></span></div>
+</section>
+
+<section class="card">
+  <h2><span class="num">2</span> Word search</h2>
+  <div class="consigne">Trouve les 15 adjectifs anglais (→ ou ↓). Clique sur la <b>première</b> lettre, puis sur la <b>dernière</b> lettre du mot. La liste est en français : traduis dans ta tête !</div>
+  <div class="ws"><div class="grid" id="grid"></div><div class="wl" id="wl"></div></div>
+  <div class="row" style="justify-content:center"><span class="score" id="s2"></span></div>
+</section>
+
+<section class="card">
+  <h2><span class="num">3</span> Opposites</h2>
+  <div class="consigne">Écris le contraire de l'adjectif souligné.</div>
+  <div id="list3"></div>
+  <div class="row"><button class="btn" onclick="check3()">Vérifier</button><span class="score" id="s3"></span></div>
+</section>
+
+<section class="card">
+  <h2><span class="num">4</span> Choose the right word</h2>
+  <div class="consigne">Complète les phrases avec les mots de la boîte. Chaque mot est utilisé une fois.</div>
+  <div class="wbox" id="box4"></div>
+  <div id="list4"></div>
+  <div class="row"><button class="btn" onclick="check4()">Vérifier</button><span class="score" id="s4"></span></div>
+</section>
+
+<section class="card">
+  <h2><span class="num">5</span> Read and build</h2>
+  <div class="consigne">Lis la description et construis la personne avec les boutons. Puis clique sur « Vérifier ». Attention aux phrases avec <b>isn't</b> !</div>
+  <div class="build">
+    <div class="stage" id="stage"></div>
+    <div>
+      <div class="desc" id="desc"></div>
+      <div id="opts"></div>
+      <div class="row"><button class="btn" onclick="check5()">Vérifier</button><button class="btn y" onclick="newBuild()">Nouvelle description</button><span class="score" id="s5"></span></div>
+      <div class="feedback" id="f5" style="text-align:left"></div>
+    </div>
+  </div>
+  <div class="tip"><b>🗣️ Mode duo</b> — Élève A construit une personne en secret et la décrit en 3 phrases (au moins une avec <i>isn't</i>). Élève B la construit sur son écran. Comparez !</div>
+</section>
+
+<div class="teacher"><div class="row" style="justify-content:center"><input class="gap" type="password" id="pw" placeholder="Mot de passe" style="width:170px"><button class="btn ghost" onclick="teacher()">🔒 Corrigé (enseignant·e)</button></div><div class="feedback" id="tmsg"></div></div>
+</main>
+<footer>V. Kalinijabo · Anglais 9e · Describing people – version B</footer>
+<script>
+/* ---------- DRAWINGS ---------- */
+const SKINS=['#f3cfae','#d9a27a','#a8714b','#7a4e31','#f0c39b','#c68b62'];
+function person(o,vb){
+  const K='#222',hair=o.fair?'#f3d98a':'#2b1a10',hs=o.fair?'#b8913a':'#7a5a40',skin=o.skin||SKINS[0],col=o.color||'#2f8f5b',s=(o.tall||vb===HEAD_VB)?1:0.78;
+  const st=`stroke="${K}" stroke-width="2" stroke-linejoin="round"`;
+  const curl=(x,y,r)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${hair}" stroke="${K}" stroke-width="1.6"/><path d="M${(x-3).toFixed(1)} ${(y+1).toFixed(1)} q3 -4 6 0" stroke="${hs}" stroke-width="1.3" fill="none"/>`;
+  const ty=o.loose?164:152;
+  let g=`<path d="M44 ${ty} L76 ${ty} L76 204 L63 204 L60 ${ty+18} L57 204 L44 204Z" fill="#3d4f7c" ${st}/>`
+   +`<path d="M58 203 h-14 q-6 0 -6 6 h20Z" fill="${K}"/><path d="M62 203 h14 q6 0 6 6 h-20Z" fill="${K}"/>`;
+  if(o.loose){
+    g+=`<path d="M28 92 Q60 82 92 92 L106 142 L93 146 L90 124 L91 166 L29 166 L30 124 L27 146 L14 142Z" fill="${col}" ${st}/>`
+     +`<path d="M44 128 Q48 145 44 160 M76 128 Q72 145 76 160 M33 124 L30 102 M87 124 L90 102" stroke="${K}" stroke-width="1.2" fill="none" opacity=".55"/>`
+     +`<circle cx="20" cy="148" r="5.5" fill="${skin}" ${st}/><circle cx="100" cy="148" r="5.5" fill="${skin}" ${st}/>`;
+  } else {
+    g+=`<path d="M37 106 L34 140" stroke="${K}" stroke-width="9.5" stroke-linecap="round"/><path d="M37 106 L34 140" stroke="${skin}" stroke-width="6" stroke-linecap="round"/>`
+     +`<path d="M83 106 L86 140" stroke="${K}" stroke-width="9.5" stroke-linecap="round"/><path d="M83 106 L86 140" stroke="${skin}" stroke-width="6" stroke-linecap="round"/>`
+     +`<path d="M44 90 Q60 85 76 90 L87 104 L80 111 L76 106 L77 154 L43 154 L44 106 L40 111 L33 104Z" fill="${col}" ${st}/>`;
+  }
+  if(o.ugly) g+=`<path d="M34 118 L41 110 L48 118 L55 110 L62 118 L69 110 L76 118 L83 110" stroke="#ff7a00" stroke-width="5" fill="none"/><circle cx="46" cy="140" r="4" fill="#8e44ad"/><circle cx="74" cy="136" r="5" fill="#8e44ad"/><circle cx="60" cy="150" r="3" fill="#c0392b"/><circle cx="60" cy="101" r="4" fill="#c0392b"/>`;
+  // long hair behind head
+  if(o.long){
+    if(o.curly){for(let y=66;y<=124;y+=12){const d=(y/12)%2?2:-1;g+=curl(35+d,y,10)+curl(85-d,y,10)}}
+    else g+=`<path d="M38 50 Q36 33 60 32 Q84 33 82 50 L87 122 Q81 126 74 122 L72 82 L48 82 L46 122 Q39 126 33 122Z" fill="${hair}" ${st}/><path d="M40 80 L39 118 M80 80 L81 118 M43 84 L42 116 M77 84 L78 116" stroke="${hs}" stroke-width="1.4"/>`;
+  }
+  g+=`<rect x="54" y="74" width="12" height="17" fill="${skin}" ${st}/>`
+   +`<circle cx="39" cy="61" r="5" fill="${skin}" ${st}/><circle cx="81" cy="61" r="5" fill="${skin}" ${st}/>`
+   +`<circle cx="60" cy="58" r="21" fill="${skin}" ${st}/>`
+   +`<ellipse cx="52" cy="60" rx="2.6" ry="3.3" fill="${K}"/><ellipse cx="68" cy="60" rx="2.6" ry="3.3" fill="${K}"/><circle cx="53" cy="59" r=".9" fill="#fff"/><circle cx="69" cy="59" r=".9" fill="#fff"/>`
+   +`<path d="M47 54 Q52 51 56 54 M64 54 Q68 51 73 54" stroke="${K}" stroke-width="1.8" fill="none" stroke-linecap="round"/>`
+   +`<path d="M60 62 Q62.5 66 59 67" stroke="${K}" stroke-width="1.5" fill="none" stroke-linecap="round"/>`
+   +`<path d="M53 71 Q60 77 67 71" stroke="${K}" stroke-width="2" fill="none" stroke-linecap="round"/>`
+   +`<ellipse cx="47" cy="67" rx="3.5" ry="2.2" fill="#f19a9a" opacity=".5"/><ellipse cx="73" cy="67" rx="3.5" ry="2.2" fill="#f19a9a" opacity=".5"/>`;
+  if(o.curly){for(let a=165;a<=375;a+=21){const r=a*Math.PI/180;g+=curl(60+21*Math.cos(r),55+20*Math.sin(r),9)}}
+  else g+=`<path d="M37 64 Q32 28 60 27 Q88 28 83 64 L80 64 Q80 54 77 50 L43 50 Q40 54 40 64Z" fill="${hair}" ${st}/><path d="M46 50 L47 36 M54 50 L54 32 M62 50 L62 31 M70 50 L69 33 M77 50 L75 37" stroke="${hs}" stroke-width="1.5" fill="none"/>`;
+  return `<svg viewBox="${vb||'0 0 120 215'}" xmlns="http://www.w3.org/2000/svg"><g transform="translate(60 210) scale(${s}) translate(-60 -210)">${g}</g>${vb===HEAD_VB?'':'<line x1="5" y1="211" x2="115" y2="211" stroke="#c9dccb" stroke-width="3"/>'}</svg>`;
+}
+const HEAD_VB='22 22 76 104';
+function dress(long){return `<svg viewBox="0 0 120 170"><path d="M60 4 L60 14 M40 22 Q60 8 80 22" stroke="#888" stroke-width="3" fill="none"/><path d="M48 22 L72 22 L76 50 ${long?'L104 162 L16 162':'L94 92 L26 92'} L44 50Z" fill="#b35fc4"/><path d="M44 50 L76 50" stroke="#e04f8f" stroke-width="6"/></svg>`}
+function tshirt(loose){return loose?`<svg viewBox="0 0 120 140"><path d="M14 30 Q60 10 106 30 L118 66 L98 72 L98 130 L22 130 L22 72 L2 66Z" fill="#3a8fd9"/><path d="M48 18 Q60 30 72 18" stroke="#fff" stroke-width="3" fill="none"/></svg>`:`<svg viewBox="0 0 120 140"><path d="M40 26 Q60 18 80 26 L92 46 L82 52 L80 120 L40 120 L38 52 L28 46Z" fill="#3a8fd9"/><path d="M52 22 Q60 30 68 22" stroke="#fff" stroke-width="3" fill="none"/></svg>`}
+function tag(exp){return `<svg viewBox="0 0 140 110"><path d="M10 30 L40 6 L130 6 L130 94 L40 94 L10 70Z" fill="${exp?'#ffd23f':'#e3f4e8'}" stroke="#2f8f5b" stroke-width="3"/><circle cx="30" cy="50" r="6" fill="#fff" stroke="#2f8f5b" stroke-width="3"/><text x="86" y="${exp?46:60}" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="${exp?26:30}" fill="#23312a">${exp?'CHF':'CHF 5'}</text>${exp?'<text x="86" y="78" text-anchor="middle" font-family="Nunito" font-weight="800" font-size="28" fill="#23312a">950</text>':''}</svg>`}
+function jumper(pretty){
+  const shape='M20 30 Q60 14 100 30 L116 100 L98 104 L94 70 L94 130 L26 130 L26 70 L22 104 L4 100Z';
+  if(pretty) return `<svg viewBox="0 0 120 140"><path d="${shape}" fill="#2f8f5b"/><rect x="26" y="78" width="68" height="14" fill="#ffd23f"/><g fill="#fff"><circle cx="40" cy="58" r="4"/><circle cx="60" cy="52" r="4"/><circle cx="80" cy="58" r="4"/><circle cx="50" cy="110" r="4"/><circle cx="70" cy="110" r="4"/></g><path d="M48 22 Q60 34 72 22" stroke="#ffd23f" stroke-width="4" fill="none"/></svg>`;
+  return `<svg viewBox="0 0 120 140"><path d="${shape}" fill="#8b5a2b"/><path d="M26 60 L36 50 L46 60 L56 50 L66 60 L76 50 L86 60 L94 52" stroke="#ff7a00" stroke-width="6" fill="none"/><rect x="40" y="76" width="26" height="22" fill="#8e44ad" transform="rotate(12 53 87)"/><circle cx="78" cy="108" r="9" fill="#c8e632"/><circle cx="38" cy="114" r="6" fill="#e03b8b"/><path d="M48 22 Q60 34 72 22" stroke="#c8e632" stroke-width="4" fill="none"/></svg>`;
+}
+
+
+const norm=t=>t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/\(.*?\)/g,'').replace(/^(les|le|la|des)\s+/,'').replace(/\s+/g,' ').trim();
+/* EX1 */
+const VOC=[['bright',['vif','vive','vifs','vives'],0],['cheap',['bon marche'],1],['curly',['boucle','boucles','bouclee','bouclees','frise','frises'],0],['dark',['brun','foncé','fonce','bruns'],1],['expensive',['cher','chere','chers','couteux','couteuse'],0],['fair',['blond','clair','blonds','blonde'],1],['long',['long','longs','longue'],0],['loose',['ample','amples','large'],1],['pretty',['joli','jolie','jolis'],0],['short',['court','courte','courts'],1],['smart',['chic','elegant','elegante'],0],['straight',['raide','raides','lisse','lisses'],1],['tall',['grand','grande','grands'],0],['tight',['serre','moulant','serree','moulante'],1],['ugly',['laid','laide','laids','moche'],0]];
+const FR={bright:'vif',cheap:'bon marché',curly:'(cheveux) bouclés',dark:'brun, foncé',expensive:'cher (coûteux)',fair:'blond, clair',long:'long',loose:'ample',pretty:'joli',short:'court',smart:'chic, élégant',straight:'raide (cheveux)',tall:'grand (hauteur)',tight:'serré, moulant',ugly:'laid'};
+function render1(){document.getElementById('voc').innerHTML=VOC.map((v,i)=>v[2]===0?`<div class="it">${v[0]}${v[0]==='curly'||v[0]==='straight'?' (hair)':''} = <input class="gap" id="v${i}" autocomplete="off" spellcheck="false"></div>`:`<div class="it"><input class="gap" id="v${i}" autocomplete="off" spellcheck="false"> = ${FR[v[0]]}</div>`).join('')}
+function ok1(v,val){const n=norm(val);if(!n)return false;if(v[2]===1)return n===v[0];return n.split(/[,/]| ou /).map(x=>x.trim()).every(x=>v[1].map(norm).includes(x))}
+function check1(){let n=0;VOC.forEach((v,i)=>{const el=document.getElementById('v'+i);const ok=ok1(v,el.value);if(ok)n++;el.classList.remove('ok','bad');el.classList.add(ok?'ok':'bad')});document.getElementById('s1').textContent=`${n} / 15 ${n===15?'🎉':''}`}
+/* EX2 */
+function rng(seed){return()=>{seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff}}
+const N=12,WORDS=['BRIGHT','CHEAP','CURLY','DARK','EXPENSIVE','FAIR','LONG','LOOSE','PRETTY','SHORT','SMART','STRAIGHT','TALL','TIGHT','UGLY'];
+function makeGrid(){for(let seed=7;seed<5000;seed++){const r=rng(seed);const g=Array.from({length:N},()=>Array(N).fill(''));const pos={};let ok=true;
+ for(const w of [...WORDS].sort((a,b)=>b.length-a.length)){let placed=false;
+  for(let t=0;t<300&&!placed;t++){const d=r()<.5?[0,1]:[1,0];const rr=Math.floor(r()*(N-(d[0]?w.length-1:0))),cc=Math.floor(r()*(N-(d[1]?w.length-1:0)));
+   let fit=true;for(let i=0;i<w.length;i++){const x=g[rr+d[0]*i][cc+d[1]*i];if(x&&x!==w[i]){fit=false;break}}
+   if(fit){for(let i=0;i<w.length;i++)g[rr+d[0]*i][cc+d[1]*i]=w[i];pos[w]=[rr,cc,rr+d[0]*(w.length-1),cc+d[1]*(w.length-1)];placed=true}}
+  if(!placed){ok=false;break}}
+ if(ok){const A='ABCDEFGHIJKLMNOPRSTUVWY';for(let i=0;i<N;i++)for(let j=0;j<N;j++)if(!g[i][j])g[i][j]=A[Math.floor(r()*A.length)];return{g,pos}}}}
+const WS=makeGrid();let start=null,found=new Set();
+function render2(){const G=document.getElementById('grid');G.innerHTML='';
+ WS.g.forEach((row,i)=>row.forEach((c,j)=>{const d=document.createElement('div');d.className='cell';d.id=`c${i}_${j}`;d.textContent=c;d.onclick=()=>pick(i,j);G.appendChild(d)}));renderWL()}
+function renderWL(){document.getElementById('wl').innerHTML=WORDS.map(w=>`<div class="${found.has(w)?'done':''}">☐ ${FR[w.toLowerCase()]}${found.has(w)?` <b>${w.toLowerCase()}</b>`:''}</div>`).join('').replace(/☐(?=[^<]*<b>)/g,'☑');
+ document.getElementById('s2').textContent=`${found.size} / 15 ${found.size===15?'🏆 Bravo !':''}`}
+function cellsOf(a,b,c,d){const out=[];if(a===c){for(let j=Math.min(b,d);j<=Math.max(b,d);j++)out.push([a,j])}else if(b===d){for(let i=Math.min(a,c);i<=Math.max(a,c);i++)out.push([i,b])}return out}
+function mark(w){const p=WS.pos[w];cellsOf(...p).forEach(([i,j])=>document.getElementById(`c${i}_${j}`).classList.add('found'));found.add(w)}
+function pick(i,j){const el=document.getElementById(`c${i}_${j}`);
+ if(!start){start=[i,j];el.classList.add('start');return}
+ document.getElementById(`c${start[0]}_${start[1]}`).classList.remove('start');
+ const w=WORDS.find(w=>{const p=WS.pos[w];return (p[0]===start[0]&&p[1]===start[1]&&p[2]===i&&p[3]===j)||(p[2]===start[0]&&p[3]===start[1]&&p[0]===i&&p[1]===j)});
+ if(w&&!found.has(w)){mark(w);renderWL()}else if(!w){el.classList.add('shake');setTimeout(()=>el.classList.remove('shake'),350)}
+ start=null}
+/* EX3 */
+const EX3=[["Tom's T-shirt isn't","tight",". It's","loose","."],["My sister isn't","short",". She's","tall","."],["These shoes aren't","cheap","! They're","expensive","."],["Her hair isn't","dark",". It's","fair","."],["His hair isn't","curly",". It's","straight","."],["My skirt isn't","long",". It's","short","."],["That jumper isn't","pretty",". It's","ugly","!"]];
+function render3(){document.getElementById('list3').innerHTML=EX3.map((s,i)=>`<div class="sent"><span class="n">${i+1}</span>${s[0]} <span><u>${s[1]}</u>${s[2]}</span> <input class="gap" id="g3_${i}" autocomplete="off" spellcheck="false"> ${s[4]}</div>`).join('')}
+function check3(){let n=0;EX3.forEach((s,i)=>{const el=document.getElementById('g3_'+i);const ok=norm(el.value)===s[3];if(ok)n++;el.classList.remove('ok','bad');el.classList.add(ok?'ok':'bad')});document.getElementById('s3').textContent=`${n} / 7 ${n===7?'🎉':''}`}
+/* EX4 */
+const EX4=[["Courtney loves","bright","colours: pink, yellow and orange!"],["For the school concert, Dad wears a","smart","jacket and a tie."],["My jeans are too","tight",". I can't sit down!"],["This bag is","cheap",": only 3 francs!"],["Basketball players are usually very","tall","."],["Rapunzel's hair is very, very","long","."],["I don't like this hat. It's","ugly","!"],["What a","pretty","dress! I love it."]];
+const BOX4=['bright','cheap','long','pretty','smart','tall','tight','ugly'];
+function render4(){document.getElementById('box4').innerHTML=BOX4.map(b=>`<span class="chip">${b}</span>`).join('');
+ document.getElementById('list4').innerHTML=EX4.map((s,i)=>`<div class="sent"><span class="n">${i+1}</span>${s[0]} <select class="gap" id="g4_${i}"><option value="">…</option>${BOX4.map(b=>`<option>${b}</option>`).join('')}</select> ${s[2]}</div>`).join('')}
+function check4(){let n=0;EX4.forEach((s,i)=>{const el=document.getElementById('g4_'+i);const ok=el.value===s[1];if(ok)n++;el.classList.remove('ok','bad');el.classList.add(ok?'ok':'bad')});document.getElementById('s4').textContent=`${n} / 8 ${n===8?'🎉':''}`}
+/* EX5 */
+const ATTR=[['tall','Height',['tall','short']],['long','Hair length',['long','short']],['curly','Hair type',['curly','straight']],['fair','Hair colour',['fair','dark']],['loose','T-shirt',['loose','tight']]];
+const NAMES={f:['Lily','Mia','Zoe','Ella','Ava','Ruby'],m:['Sam','Jack','Leo','Noah','Max','Oscar']};
+let cur={tall:1,long:0,curly:0,fair:1,loose:1},goal=null,gName='',gG='f',sc5=0,n5=0,skin=SKINS[0];
+function draw5(){document.getElementById('stage').innerHTML=person({...cur,skin,color:'#2f8f5b'})}
+function renderOpts(){document.getElementById('opts').innerHTML=ATTR.map(a=>`<div class="opt"><span class="lab">${a[1]}</span>${a[2].map((w,k)=>`<button class="tg ${cur[a[0]]===(k===0?1:0)?'on':''}" onclick="setA('${a[0]}',${k===0?1:0})">${w}</button>`).join('')}</div>`).join('');draw5()}
+function setA(k,v){cur[k]=v;renderOpts()}
+function newBuild(){
+ goal={};ATTR.forEach(a=>goal[a[0]]=Math.random()<.5?1:0);gG=Math.random()<.5?'f':'m';gName=NAMES[gG][Math.floor(Math.random()*6)];skin=SKINS[Math.floor(Math.random()*SKINS.length)];
+ const S=gG==='f'?'She':'He',H=gG==='f'?'Her':'His',neg=()=>Math.random()<.4;
+ const w=(k,i)=>ATTR.find(a=>a[0]===k)[2][goal[k]?0:1-(i||0)];const opp=k=>ATTR.find(a=>a[0]===k)[2][goal[k]?1:0];
+ const ph=[];
+ ph.push(neg()?`${S} isn't ${opp('tall')}.`:`${S}'s ${w('tall')}.`);
+ ph.push(neg()?`${H} hair isn't ${opp('long')}, it's ${w('curly')}.`:`${H} hair is ${w('long')} and ${w('curly')}.`);
+ ph.push(neg()?`It isn't ${opp('fair')}.`:`It's ${w('fair')}.`);
+ ph.push(neg()?`${H} T-shirt isn't ${opp('loose')}.`:`${S}'s wearing a ${w('loose')} T-shirt.`);
+ document.getElementById('desc').innerHTML=`This is <b>${gName}</b>. ${ph.join(' ')}`;
+ document.getElementById('f5').textContent='';draw5();
+}
+function check5(){const wrong=ATTR.filter(a=>cur[a[0]]!==goal[a[0]]);n5++;const f=document.getElementById('f5');
+ if(!wrong.length){sc5++;f.innerHTML=`✅ Perfect! That's ${gName}!`;f.style.color='var(--green-d)';setTimeout(newBuild,1600)}
+ else{f.innerHTML=`❌ Not yet! Check: ${wrong.map(a=>a[1].toLowerCase()).join(', ')}.`;f.style.color='var(--red)'}
+ document.getElementById('s5').textContent=`${sc5} personne${sc5>1?'s':''} réussie${sc5>1?'s':''}`}
+/* TEACHER */
+const HASH='97b82cd82e3079c23bf824925f9217c137f66ac1da029d8039bab16433ca2170';
+async function sha(t){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+async function teacher(){const pw=document.getElementById('pw').value;const m=document.getElementById('tmsg');if(!pw){m.textContent='Entre le mot de passe.';return}let ok=false;try{ok=(await sha(pw.trim()))===HASH}catch(e){}
+ if(!ok){m.textContent='❌ Mot de passe incorrect.';m.style.color='var(--red)';return}
+ VOC.forEach((v,i)=>document.getElementById('v'+i).value=v[2]===1?v[0]:FR[v[0]].replace(/ \(.*\)/,'').replace(/^\(cheveux\) /,''));check1();
+ WORDS.forEach(w=>{if(!found.has(w))mark(w)});renderWL();
+ EX3.forEach((s,i)=>document.getElementById('g3_'+i).value=s[3]);check3();
+ EX4.forEach((s,i)=>document.getElementById('g4_'+i).value=s[1]);check4();
+ cur={...goal};renderOpts();
+ m.textContent='✅ Corrigé affiché (exercices 1 à 5).';m.style.color='var(--green-d)'}
+render1();render2();render3();render4();renderOpts();newBuild();
+</script>
+</body>
+</html>
